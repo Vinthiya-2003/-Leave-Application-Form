@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leave Application</title>
+    <style>
+        .error { color: red; font-size: 14px; }
+        .flash.success { color: green; }
+    </style>
+</head>
+<body>
+    <h2>Leave Application Form</h2>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p class="flash {{ category }}">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.name.label }}<br>
+            {{ form.name(size=30) }}<br>
+            {% for error in form.name.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        </p>
+
+        <p>
+            {{ form.department.label }}<br>
+            {{ form.department(size=30) }}<br>
+            {% for error in form.department.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        </p>
+
+        <p>
+            {{ form.reason.label }}<br>
+            {{ form.reason(rows=4, cols=30) }}<br>
+            {% for error in form.reason.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        </p>
+
+        <p>
+            {{ form.start_date.label }}<br>
+            {{ form.start_date() }}<br>
+            {% for error in form.start_date.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        </p>
+
+        <p>
+            {{ form.end_date.label }}<br>
+            {{ form.end_date() }}<br>
+            {% for error in form.end_date.errors %}<span class="error">{{ error }}</span>{% endfor %}
+        </p>
+
+        <p>{{ form.submit() }}</p>
+    </form>
+</body>
+</html>
